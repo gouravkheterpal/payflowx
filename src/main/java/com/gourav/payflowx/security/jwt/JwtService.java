@@ -1,3 +1,4 @@
+
 package com.gourav.payflowx.security.jwt;
 
 import io.jsonwebtoken.Claims;
@@ -22,11 +23,8 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private long jwtExpiration;
 
-    /**
-     * Generate JWT Token
-     */
+    // Generate JWT Token
     public String generateToken(UserDetails userDetails) {
-
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(new Date())
@@ -35,36 +33,29 @@ public class JwtService {
                 .compact();
     }
 
-    /**
-     * Extract Username
-     */
+    // Extract Username
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
-    /**
-     * Extract Expiration
-     */
+    // Extract Expiration
     public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
 
-    /**
-     * Extract Any Claim
-     */
-    public <T> T extractClaim(String token,
-                              Function<Claims, T> claimsResolver) {
+    // Extract Any Claim
+    public <T> T extractClaim(
+            String token,
+            Function<Claims, T> claimsResolver) {
 
         Claims claims = extractAllClaims(token);
-
         return claimsResolver.apply(claims);
     }
 
-    /**
-     * Validate Token
-     */
-    public boolean isTokenValid(String token,
-                                UserDetails userDetails) {
+    // Validate Token
+    public boolean isTokenValid(
+            String token,
+            UserDetails userDetails) {
 
         String username = extractUsername(token);
 
@@ -72,20 +63,13 @@ public class JwtService {
                 && !isTokenExpired(token);
     }
 
-    /**
-     * Check Expiry
-     */
+    // Check Expiry
     private boolean isTokenExpired(String token) {
-
-        return extractExpiration(token)
-                .before(new Date());
+        return extractExpiration(token).before(new Date());
     }
 
-    /**
-     * Read Claims
-     */
+    // Read Claims
     private Claims extractAllClaims(String token) {
-
         return Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
@@ -93,13 +77,9 @@ public class JwtService {
                 .getPayload();
     }
 
-    /**
-     * Secret Key
-     */
+    // Secret Key
     private SecretKey getSigningKey() {
-
         byte[] keyBytes = Decoders.BASE64.decode(secret);
-
         return Keys.hmacShaKeyFor(keyBytes);
     }
 }
