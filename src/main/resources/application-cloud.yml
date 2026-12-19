@@ -7,3 +7,6 @@ spring:
         org.apache.kafka.common.security.plain.PlainLoginModule required
         username="${KAFKA_API_KEY}"
         password="${KAFKA_API_SECRET}";
+      ssl.truststore.location: /app/aiven-truststore.jks
+      ssl.truststore.password: changeit
+      ssl.truststore.type: JKS
