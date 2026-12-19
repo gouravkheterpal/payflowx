@@ -35,7 +35,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         log.info("URI: {}", request.getRequestURI());
 
         final String authHeader = request.getHeader("Authorization");
-        log.info("Header: {}", authHeader);
+        log.info("Authorization header present: {}", authHeader != null);
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             log.info("No Bearer token found");
